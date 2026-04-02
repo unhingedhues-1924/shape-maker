@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shape Maker - Vector Graphics Editor</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Toolbar -->
+        <header class="toolbar">
+            <div class="toolbar-section brand">
+                <h1>✨ Shape Maker</h1>
+            </div>
+            <div class="toolbar-section tools">
+                <button class="tool-btn active" data-tool="select" title="Select (V)">
+                    <span class="icon">↖</span>
+                </button>
+                <div class="tool-divider"></div>
+                <button class="tool-btn" data-tool="rectangle" title="Rectangle (R)">
+                    <span class="icon">▢</span>
+                </button>
+                <button class="tool-btn" data-tool="circle" title="Circle (C)">
+                    <span class="icon">○</span>
+                </button>
+                <button class="tool-btn" data-tool="ellipse" title="Ellipse (E)">
+                    <span class="icon">⬭</span>
+                </button>
+                <button class="tool-btn" data-tool="triangle" title="Triangle (T)">
+                    <span class="icon">△</span>
+                </button>
+                <button class="tool-btn" data-tool="polygon" title="Polygon (Y)">
+                    <span class="icon">⬡</span>
+                </button>
+                <button class="tool-btn" data-tool="star" title="Star (S)">
+                    <span class="icon">☆</span>
+                </button>
+                <button class="tool-btn" data-tool="pen" title="Pen Tool (P)">
+                    <span class="icon">✒</span>
+                </button>
+                <button class="tool-btn" data-tool="line" title="Line (L)">
+                    <span class="icon">╱</span>
+                </button>
+            </div>
+            <div class="toolbar-section actions">
+                <button class="action-btn" id="undoBtn" title="Undo (Ctrl+Z)">↩️</button>
+                <button class="action-btn" id="redoBtn" title="Redo (Ctrl+Shift+Z)">↪️</button>
+                <button class="action-btn active" id="snapBtn" title="Toggle Snapping">🧲</button>
+                <div class="tool-divider"></div>
+                <button class="action-btn" id="deleteBtn" title="Delete Selected (Del)">🗑️</button>
+                <button class="action-btn" id="clearBtn" title="Clear Canvas">🧹</button>
+                <button class="action-btn" id="exportBtn" title="Export SVG">💾</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel - Properties -->
+            <aside class="properties-panel">
+                <div class="panel-section">
+                    <h3>Fill</h3>
+                    <div class="color-picker-group">
+                        <input type="color" id="fillColor" value="#4A90D9">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="fillEnabled" checked>
+                            <span>Enabled</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Stroke</h3>
+                    <div class="color-picker-group">
+                        <input type="color" id="strokeColor" value="#2C3E50">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="strokeEnabled" checked>
+                            <span>Enabled</span>
+                        </label>
+                    </div>
+                    <div class="slider-group">
+                        <label>Weight: <span id="strokeWeightValue">2</span>px</label>
+                        <input type="range" id="strokeWeight" min="1" max="20" value="2">
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Polygon Sides</h3>
+                    <div class="slider-group">
+                        <label>Sides: <span id="polygonSidesValue">6</span></label>
+                        <input type="range" id="polygonSides" min="3" max="12" value="6">
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Star Points</h3>
+                    <div class="slider-group">
+                        <label>Points: <span id="starPointsValue">5</span></label>
+                        <input type="range" id="starPoints" min="3" max="12" value="5">
+                    </div>
+                    <div class="slider-group">
+                        <label>Inner Radius: <span id="starInnerValue">50</span>%</label>
+                        <input type="range" id="starInner" min="10" max="90" value="50">
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Opacity</h3>
+                    <div class="slider-group">
+                        <label>Opacity: <span id="opacityValue">100</span>%</label>
+                        <input type="range" id="opacity" min="0" max="100" value="100">
+                    </div>
+                </div>
+
+                <div class="panel-section selected-info" id="selectedInfo" style="display: none;">
+                    <h3>Selected Shape</h3>
+                    <p>Type: <span id="selectedType">-</span></p>
+                    <p>Position: <span id="selectedPos">-</span></p>
+                    <p>Size: <span id="selectedSize">-</span></p>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <main class="canvas-area">
+                <!-- Shape Action Buttons (shown when shape selected) -->
+                <div class="shape-actions" id="shapeActions" style="display: none;">
+                    <button class="shape-action-btn duplicate" id="duplicateBtn" title="Duplicate (Ctrl+D)">
+                        <span class="icon">⧉</span>
+                    </button>
+                    <button class="shape-action-btn delete" id="deleteShapeBtn" title="Delete (Del)">
+                        <span class="icon">✕</span>
+                    </button>
+                </div>
+                <div class="canvas-wrapper" id="canvasWrapper">
+                    <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+                            </pattern>
+                        </defs>
+                        <rect id="gridBackground" width="100%" height="100%" fill="url(#grid)"/>
+                        <g id="shapesLayer"></g>
+                        <g id="selectionLayer"></g>
+                    </svg>
+                </div>
+            </main>
+
+            <!-- Right Panel - Layers -->
+            <aside class="layers-panel">
+                <div class="panel-section">
+                    <h3>Layers</h3>
+                    <div class="layers-list" id="layersList">
+                        <p class="empty-state">No shapes yet</p>
+                    </div>
+                </div>
+                <div class="panel-section">
+                    <h3>Layer Actions</h3>
+                    <div class="layer-actions">
+                        <button class="layer-btn" id="bringForward" title="Bring Forward">⬆️</button>
+                        <button class="layer-btn" id="sendBackward" title="Send Backward">⬇️</button>
+                        <button class="layer-btn" id="bringToFront" title="Bring to Front">⏫</button>
+                        <button class="layer-btn" id="sendToBack" title="Send to Back">⏬</button>
+                    </div>
+                    <div class="layer-actions" style="margin-top: 8px;">
+                        <button class="layer-btn" id="mergeDown" title="Merge with layer below" style="flex: 1 1 100%;">↓ Merge Down</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Status Bar -->
+        <footer class="status-bar">
+            <span id="statusTool">Tool: Select</span>
+            <span id="statusCoords">X: 0, Y: 0</span>
+            <span id="statusZoom">Zoom: 100%</span>
+            <span id="statusShapes">Shapes: 0</span>
+        </footer>
+    </div>
+
+    <script src="js/history.js"></script>
+    <script src="js/snap.js"></script>
+    <script src="js/shapes.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
