@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#111111">
+    <title>Color Capture — Palette Identifier</title>
+    <link rel="stylesheet" href="css/capture.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>🎨 Color Capture</h1>
+            <p class="tagline">Identify the prominent colors around you</p>
+        </header>
+
+        <!-- Viewer: shows live camera OR a still image -->
+        <main class="viewer" id="viewer">
+            <video id="video" autoplay playsinline muted></video>
+            <img id="stillImage" alt="Selected image" hidden>
+            <canvas id="sampleCanvas" hidden></canvas>
+
+            <!-- Live palette strip overlaid on the camera -->
+            <div class="live-strip" id="liveStrip" hidden></div>
+
+            <!-- Empty / permission state -->
+            <div class="viewer-overlay" id="viewerOverlay">
+                <div class="overlay-card">
+                    <span class="overlay-icon">📷</span>
+                    <p id="overlayText">Start the camera or choose an image to extract its color palette.</p>
+                    <p class="overlay-hint" id="overlayHint"></p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Controls -->
+        <section class="controls">
+            <button class="btn primary" id="cameraBtn">
+                <span class="btn-icon">📷</span><span class="btn-label">Live Camera</span>
+            </button>
+            <button class="btn" id="captureBtn" disabled>
+                <span class="btn-icon">✶</span><span class="btn-label">Capture</span>
+            </button>
+            <button class="btn" id="uploadBtn">
+                <span class="btn-icon">🖼️</span><span class="btn-label">Image</span>
+            </button>
+            <button class="btn" id="flipBtn" hidden>
+                <span class="btn-icon">🔄</span><span class="btn-label">Flip</span>
+            </button>
+            <input type="file" id="fileInput" accept="image/*" hidden>
+        </section>
+
+        <!-- Extracted palette -->
+        <section class="palette-section">
+            <div class="palette-head">
+                <h2>Palette</h2>
+                <div class="palette-tools">
+                    <label class="count-control">
+                        Colors
+                        <select id="colorCount">
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5" selected>5</option>
+                            <option value="6">6</option>
+                            <option value="8">8</option>
+                        </select>
+                    </label>
+                    <button class="text-btn" id="copyAllBtn" disabled>Copy all</button>
+                    <button class="text-btn" id="exportBtn" disabled>Export</button>
+                </div>
+            </div>
+            <div class="palette" id="palette">
+                <p class="palette-empty">Your color palette will appear here.</p>
+            </div>
+        </section>
+
+        <div class="toast" id="toast" hidden></div>
+    </div>
+
+    <script src="js/quantize.js"></script>
+    <script src="js/capture.js"></script>
+</body>
+</html>

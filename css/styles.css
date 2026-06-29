@@ -72,6 +72,22 @@ body {
     background-clip: text;
 }
 
+.toolbar-section.brand .brand-link {
+    margin-left: 12px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 4px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.toolbar-section.brand .brand-link:hover {
+    color: var(--text-primary);
+    border-color: var(--accent-primary);
+}
+
 .toolbar-section.tools {
     flex: 1;
     justify-content: center;
